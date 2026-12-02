@@ -1,7 +1,6 @@
 package com.ggl.balloongame.view;
 
 import com.ggl.balloongame.controller.BalloonGameFacade;
-import com.ggl.balloongame.model.BalloonGameModel;
 import java.awt.BorderLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -16,7 +15,6 @@ import javax.swing.JTextField;
 
 public class BalloonGameFrame {
 	
-	private final BalloonGameModel model;
 	private final BalloonGameFacade facade;
 	
 	private final DrawingPanel drawingPanel;
@@ -27,11 +25,10 @@ public class BalloonGameFrame {
 	
 	private JTextField highScoreField, scoreField;
 
-	public BalloonGameFrame(BalloonGameModel model) {
-		this.model = model;
-		this.facade = new BalloonGameFacade(model);
-		this.drawingPanel = new DrawingPanel(this, model, facade);
-		this.frame = createAndShowGUI();
+	public BalloonGameFrame(BalloonGameFacade facade) {
+		this.facade =facade;
+        this.drawingPanel = new DrawingPanel(this, facade);
+			this.frame = createAndShowGUI();
 	}
 	
 	private JFrame createAndShowGUI() {
@@ -131,12 +128,11 @@ public class BalloonGameFrame {
 		
 		return panel;
 	}
-	
 	public void updateControlPanel() {
-		scoreField.setText(String.format("%,d", model.getScore()));
-		highScoreField.setText(String.format("%,d", model.getHighScore()));
+		scoreField.setText(String.format("%,d", facade.getScore()));
+		highScoreField.setText(String.format("%,d", facade.getHighScore()));
 	}
-	
+
 	public void repaint() {
 		drawingPanel.repaint();
 	}

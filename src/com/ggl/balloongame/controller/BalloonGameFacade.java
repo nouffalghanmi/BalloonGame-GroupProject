@@ -1,9 +1,10 @@
 package com.ggl.balloongame.controller;
-
-import java.awt.Point;
-
 import com.ggl.balloongame.model.Balloon;
 import com.ggl.balloongame.model.BalloonGameModel;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Point;
 
 public class BalloonGameFacade {
 
@@ -42,4 +43,37 @@ public class BalloonGameFacade {
 
         return false;
     }
+
+
+    public int getScore() {
+        return model.getScore();
+    }
+
+    public int getHighScore() {
+        return model.getHighScore();
+    }
+
+    public Dimension getDrawingPanelDimension() {
+        return model.getDrawingPanelDimension();
+    }
+
+
+    public void drawValidBalloons(Graphics g) {
+        for (Balloon balloon : model.getValidBalloons()) {
+            balloon.draw(g);
+        }
+    }
+
+    public void drawPoppedBalloons(Graphics g) {
+        for (Balloon balloon : model.getPoppedBalloons()) {
+            g.setColor(Color.LIGHT_GRAY);
+
+            Point p = balloon.getCenterPoint();
+            int radius = balloon.getRadius();
+            int diameter = radius + radius;
+
+            g.fillOval(p.x - radius, p.y - radius, diameter, diameter);
+        }
+    }
+
 }

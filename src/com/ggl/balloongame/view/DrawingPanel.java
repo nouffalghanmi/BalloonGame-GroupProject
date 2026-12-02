@@ -1,43 +1,28 @@
 package com.ggl.balloongame.view;
 
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Point;
-
-import javax.swing.JPanel;
-
-import com.ggl.balloongame.controller.BalloonListener;
-import com.ggl.balloongame.model.Balloon;
-import com.ggl.balloongame.model.BalloonGameModel;
 import com.ggl.balloongame.controller.BalloonGameFacade;
+import com.ggl.balloongame.controller.BalloonListener;
+import java.awt.Graphics;
+import javax.swing.JPanel;
 
 public class DrawingPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
 	
-	private final BalloonGameModel model;
+	private final BalloonGameFacade facade;
 
-	public DrawingPanel(BalloonGameFrame view, BalloonGameModel model,BalloonGameFacade facade) {
-    this.model = model;
-    this.setPreferredSize(model.getDrawingPanelDimension());
-    this.addMouseListener(new BalloonListener(view, facade));
+		public DrawingPanel(BalloonGameFrame view, BalloonGameFacade facade) {
+		this.facade = facade;
+		this.setPreferredSize(facade.getDrawingPanelDimension());
+		this.addMouseListener(new BalloonListener(view, facade));
+	
 }
 	
-	@Override
+		@Override
 	protected void paintComponent(Graphics g) {
 		super.paintComponent(g);
-		
-		        for (Balloon balloon : model.getValidBalloons()) {
-            balloon.draw(g);
-        }
-		
-		for (Balloon balloon : model.getPoppedBalloons()) {
-			g.setColor(Color.LIGHT_GRAY);
-			Point p = balloon.getCenterPoint();
-			int radius = balloon.getRadius();
-			int diameter = radius + radius;
-			g.fillOval(p.x - radius, p.y - radius, diameter, diameter);
-		}
-	}
 
-}
+		facade.drawValidBalloons(g);
+		facade.drawPoppedBalloons(g);
+	}
+	}

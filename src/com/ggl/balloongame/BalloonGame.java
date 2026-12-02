@@ -1,9 +1,10 @@
 package com.ggl.balloongame;
 
-import javax.swing.SwingUtilities;
-
+import com.ggl.balloongame.controller.BalloonGameFacade;
 import com.ggl.balloongame.model.BalloonGameModel;
 import com.ggl.balloongame.view.BalloonGameFrame;
+import javax.swing.SwingUtilities;
+
 
 public class BalloonGame implements Runnable {
 
@@ -11,9 +12,11 @@ public class BalloonGame implements Runnable {
 		SwingUtilities.invokeLater(new BalloonGame());
 	}
 
-	@Override
+		@Override
 	public void run() {
-		new BalloonGameFrame(new BalloonGameModel());
+		BalloonGameModel model = new BalloonGameModel();
+		BalloonGameFacade facade = new BalloonGameFacade(model);
+		new BalloonGameFrame(facade);
 	}
 
 }
