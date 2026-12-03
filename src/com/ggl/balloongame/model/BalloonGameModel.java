@@ -16,6 +16,7 @@ public class BalloonGameModel {
 	private final List<Balloon> poppedBalloons;
 	private final Balloon[] balloonPrototypes;
 	private final BalloonFactory balloonFactory;
+	private final List<GameObserver> observers;
 
 	public BalloonGameModel() {
 		this.highScore = 0;
@@ -24,6 +25,7 @@ public class BalloonGameModel {
 		this.poppedBalloons = new ArrayList<>();
 		this.drawingPanelDimension = new Dimension(800, 640);
 		this.isGameOver = false;
+		this.observers = new ArrayList<>();
 
 		this.balloonFactory =
                 new BalloonFactory();
@@ -34,6 +36,26 @@ public class BalloonGameModel {
         	balloonFactory.getBalloon("MAGENTA")
 		};
 	}
+	
+		// Observer pattern: Subject methods 
+
+	public void attach(GameObserver observer) {
+		if (observer != null && !observers.contains(observer)) {
+			observers.add(observer);
+		}
+	}
+
+	public void detach(GameObserver observer) {
+		observers.remove(observer);
+	}
+
+	public void notifyObservers() {
+		for (GameObserver observer : observers) {
+			observer.update();
+		}
+	}
+
+	// --------------------------------------------------------
 	
 	public void initialize() {
 		this.validBalloons.clear();
@@ -116,10 +138,12 @@ public class BalloonGameModel {
 		}
 		
 		this.score = increment - decrement;
+		notifyObservers();
 	}
 	
 	public void updateHighScore() {
 		this.highScore = Math.max(score, highScore);
+		notifyObservers();
 	}
 
 	public void setGameOver(boolean isGameOver) {

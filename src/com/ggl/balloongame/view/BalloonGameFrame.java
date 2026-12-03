@@ -1,6 +1,7 @@
 package com.ggl.balloongame.view;
 
 import com.ggl.balloongame.controller.BalloonGameFacade;
+import com.ggl.balloongame.model.GameObserver;
 import java.awt.BorderLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -13,7 +14,7 @@ import javax.swing.JPanel;
 import javax.swing.JSlider;
 import javax.swing.JTextField;
 
-public class BalloonGameFrame {
+public class BalloonGameFrame implements GameObserver {
 	
 	private final BalloonGameFacade facade;
 	
@@ -27,8 +28,15 @@ public class BalloonGameFrame {
 
 	public BalloonGameFrame(BalloonGameFacade facade) {
 		this.facade =facade;
-        this.drawingPanel = new DrawingPanel(this, facade);
+        this.drawingPanel = new DrawingPanel(facade);
 			this.frame = createAndShowGUI();
+
+			facade.attach(this);
+	}
+
+	@Override
+	public void update() {
+		updateControlPanel();  
 	}
 	
 	private JFrame createAndShowGUI() {
@@ -86,8 +94,6 @@ public class BalloonGameFrame {
 		newGameButton.addActionListener(event -> {
 			int count = slider.getValue();
 			facade.startNewGame(count);
-			updateControlPanel();
-			repaint();
 		});
 		panel.add(newGameButton, gbc);
 		
@@ -96,8 +102,6 @@ public class BalloonGameFrame {
 		JButton lockScoreButton = new JButton("Lock Score");
 		lockScoreButton.addActionListener(event -> {
 			facade.lockScore();
-			updateControlPanel();
-			repaint();
 		});
 		panel.add(lockScoreButton, gbc);
 		
@@ -133,8 +137,5 @@ public class BalloonGameFrame {
 		highScoreField.setText(String.format("%,d", facade.getHighScore()));
 	}
 
-	public void repaint() {
-		drawingPanel.repaint();
-	}
 
 }

@@ -1,6 +1,7 @@
 package com.ggl.balloongame.controller;
 import com.ggl.balloongame.model.Balloon;
 import com.ggl.balloongame.model.BalloonGameModel;
+import com.ggl.balloongame.model.GameObserver;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
@@ -12,6 +13,14 @@ public class BalloonGameFacade {
 
     public BalloonGameFacade() {
         this.model = new BalloonGameModel();
+    }
+       
+    public void attach(GameObserver observer) {
+        model.attach(observer);
+    }
+
+    public void detach(GameObserver observer) {
+        model.detach(observer);
     }
 
     public void startNewGame(int count) {
