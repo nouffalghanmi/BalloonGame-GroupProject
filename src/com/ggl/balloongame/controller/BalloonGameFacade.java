@@ -10,8 +10,8 @@ public class BalloonGameFacade {
 
     private final BalloonGameModel model;
 
-    public BalloonGameFacade(BalloonGameModel model) {
-        this.model = model;
+    public BalloonGameFacade() {
+        this.model = new BalloonGameModel();
     }
 
     public void startNewGame(int count) {
