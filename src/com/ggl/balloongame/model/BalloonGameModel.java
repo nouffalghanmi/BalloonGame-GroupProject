@@ -7,8 +7,7 @@ import java.util.List;
 
 public class BalloonGameModel {
 	
-	private boolean isGameOver;
-	
+	private GameState state = new PlayingState();
 	private int highScore, score;
 	
 	private final Dimension drawingPanelDimension;
@@ -24,7 +23,6 @@ public class BalloonGameModel {
 		this.validBalloons = new ArrayList<>();
 		this.poppedBalloons = new ArrayList<>();
 		this.drawingPanelDimension = new Dimension(800, 640);
-		this.isGameOver = false;
 		this.observers = new ArrayList<>();
 
 		this.balloonFactory =
@@ -62,7 +60,7 @@ public class BalloonGameModel {
 		this.poppedBalloons.clear();
 		updateHighScore();
 		this.score = 0;
-		this.isGameOver = false;
+		setGameOver(false);
 	}
 	
 	public void createBalloons(int count) {
@@ -110,7 +108,7 @@ public class BalloonGameModel {
 					Balloon balloon1 = validBalloons.get(i);
 					Balloon balloon2 = validBalloons.get(j);
 					if (balloon1.isTouching(balloon2)) {
-						isGameOver = true;
+					    setGameOver(true);
 						isTouching = true;
 						poppedBalloons.add(balloon1);
 						poppedBalloons.add(balloon2);
@@ -146,12 +144,24 @@ public class BalloonGameModel {
 		notifyObservers();
 	}
 
-	public void setGameOver(boolean isGameOver) {
-		this.isGameOver = isGameOver;
-	}
+	public void setGameOver(boolean gameOver) {
+    if (gameOver) {
+        state = new GameOverState();
+    } else {
+        state = new PlayingState();
+    }
+}
 	
 	public boolean isGameOver() {
-		return isGameOver;
+    return state instanceof GameOverState;
+}
+
+public boolean expandBalloon(Point point) {
+		return state.expandBalloon(this, point);
+	}
+
+	public void lockScore() {
+		state.lockScore(this);
 	}
 
 	public Dimension getDrawingPanelDimension() {

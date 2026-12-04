@@ -29,28 +29,11 @@ public class BalloonGameFacade {
         model.calculateScore();
     }
 
-    public void lockScore() {
-        model.setGameOver(true);
-        model.calculateScore();
-        model.updateHighScore();
+       public void lockScore() {
+        model.lockScore();
     }
-
-    public boolean expandBalloon(Point point) {
-
-        if (!model.isGameOver()) {
-
-            Balloon balloon = model.getValidBalloon(point);
-
-            if (balloon != null) {
-                balloon.expand();
-                model.isTouching();
-                model.calculateScore();
-
-                return true;
-            }
-        }
-
-        return false;
+        public boolean expandBalloon(Point point) {
+        return model.expandBalloon(point);
     }
 
 
